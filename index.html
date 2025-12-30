@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi sono?</title>
+
+  <!-- Google Font Nunito -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background: #007bff;
+      color: white;
+    }
+
+    #nomeSegreto {
+      margin-top: 40px;
+      padding: 30px;
+      font-size: 32px;
+      font-weight: 700;
+      background: #4da6ff;
+      color: white;
+      border-radius: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎭 Chi sono?</h1>
+
+  <button onclick="assegna()">Assegna nome</button>
+
+  <div id="nomeSegreto"></div>
+
+  <script>
+    const nomi = [
+      "Adolf Hitler","Benito Mussolini","Silvio Berlusconi","Donald Trump",
+      "Vladimir Putin","Kim Jong-un","Giulio Andreotti","Pablo Escobar",
+
+      "Cicciolina","Mara Venier","The Rock","Gerry Scotti","Amadeus",
+      "Cristiano Malgioglio","Checco Zalone","Gianni Morandi",
+
+      "Un vibratore","Una zucchina","Carta igienica","Un calzino spaiato",
+      "Una mutanda bucata","Un telecomando senza pile","Un bidet",
+
+      "Maiale","Lombrico","Lama","Alpaca","Bradipo","Ornitorinco","Oca"
+    ];
+
+    let pool = [...nomi];
+
+    function assegna() {
+      if (pool.length === 0) {
+        alert("Nessun nome rimasto!");
+        return;
+      }
+
+      const index = Math.floor(Math.random() * pool.length);
+      const nome = pool.splice(index, 1)[0];
+
+      const box = document.getElementById("nomeSegreto");
+      box.style.display = "block";
+      box.textContent = nome;
+    }
+  </script>
+
+</body>
+</html>
